@@ -1,5 +1,9 @@
 # Token Radar — radar-2
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/Halilah94/token-radar-makefun/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/Halilah94/token-radar-makefun/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 A token launch radar for the make.fun bounty **token-radar-01**.
 It reads a sealed DefiLlama snapshot of 758 protocols, ranks the ones that
 record no token by what their launch would be worth, and hands in a static
@@ -56,12 +60,9 @@ as `1-board.jpg`, `2-detail.jpg`, `3-filtered.jpg`.
 - `dashboard/` — `index.html`, `app.css`, `app.js` (no network, no framework).
 - `screenshots/` — the three graded screenshots, rendered from this dashboard.
 
-## Referral code
+---
 
-> **Referral code: `[PLACEHOLDER — no referral code set]`**
->
-> This is a placeholder only. No referral code has been invented or
-> entered here; replace it with a real code if one applies.
+<sub>Entered on [make.fun](https://make.fun/?ref=490bjtds&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
 
 ## Honesty notes
 
