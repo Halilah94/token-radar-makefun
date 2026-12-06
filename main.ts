@@ -66,7 +66,27 @@ function copyFiles(from: string, to: string): string[] {
 }
 
 copyFiles(join(here, 'dashboard'), join(out, 'dashboard'));
-const shots = copyFiles(join(here, 'screenshots'), join(out, 'screenshots'));
+// Screenshots ship as base64 text (screenshots/*.b64) because the binary
+// JPEGs cannot be pushed through the GitHub MCP tools; decode each one into
+// the output screenshots/ folder, and copy any .jpg already present as well.
+const shotsDir = join(here, 'screenshots');
+const shots: string[] = [];
+if (existsSync(shotsDir)) {
+  mkdirSync(join(out, 'screenshots'), { recursive: true });
+  for (const name of readdirSync(shotsDir)) {
+    if (name.endsWith('.b64')) {
+      const jpg = `${name.slice(0, -4)}.jpg`;
+      writeFileSync(
+        join(out, 'screenshots', jpg),
+        Buffer.from(readFileSync(join(shotsDir, name), 'utf8').trim(), 'base64'),
+      );
+      shots.push(jpg);
+    } else if (name.endsWith('.jpg')) {
+      copyFileSync(join(shotsDir, name), join(out, 'screenshots', name));
+      shots.push(name);
+    }
+  }
+}
 if (shots.length < 3) {
   process.stderr.write(`token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, the board, a detail view and a filtered view\n`);
   process.exit(1);
